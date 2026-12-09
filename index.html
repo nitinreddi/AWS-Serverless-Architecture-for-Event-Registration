@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | Global Tech Summit 2024</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #303f9f;
+            --accent: #00bcd4;
+            --light: #e8eaf6;
+            --dark: #0a0f2e;
+            --text-light: #ffffff;
+            --text-dark: #121212;
+            --success: #4caf50;
+            --error: #f44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-top: 1rem;
+        }
+
+        .logo {
+            height: 80px;
+            margin-bottom: 1.5rem;
+            filter: brightness(0) invert(1);
+        }
+
+        h1 {
+            color: var(--text-light);
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: var(--text-light);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.2);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: var(--text-dark);
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #00acc1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 400;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 3rem 2rem;
+            display: none;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 8px;
+            margin-top: 2rem;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--success);
+            margin-bottom: 1.5rem;
+        }
+
+        .event-details {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .detail-card {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .detail-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .detail-card h3 {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .detail-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.95rem;
+            padding-bottom: 2rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #00acc1;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .card {
+                padding: 2rem 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .event-details {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .detail-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <!-- <img src="https://via.placeholder.com/200x60/1a237e/ffffff?text=TECH+SUMMIT" alt="Event Logo" class="logo"> -->
+            <h1>Global Tech Summit 2024</h1>
+            <p class="subtitle">The premier technology conference for innovators and thought leaders</p>
+        </header>
+
+        <div class="event-details">
+            <div class="detail-card">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>Date & Time</h3>
+                <p>November 12-14, 2024<br>9:00 AM - 6:00 PM Daily</p>
+            </div>
+            <div class="detail-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Location</h3>
+                <p>International Convention Center<br>San Francisco, CA</p>
+            </div>
+            <div class="detail-card">
+                <i class="fas fa-ticket-alt"></i>
+                <h3>Ticket Options</h3>
+                <p>Early Bird: $499 (until Aug 31)<br>Regular: $799<br>VIP: $1,299</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    <div class="error-message" id="name-error">Please enter your full name</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    <div class="error-message" id="email-error">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (123) 456-7890">
+                </div>
+
+                <div class="form-group">
+                    <label for="company">Company / Organization</label>
+                    <input type="text" id="company" name="company" placeholder="Where do you work?">
+                </div>
+
+                <div class="form-group">
+                    <label for="ticket">Ticket Type *</label>
+                    <select id="ticket" name="ticket" required>
+                        <option value="">Select your ticket type</option>
+                        <option value="early-bird">Early Bird - $499 (Save $300)</option>
+                        <option value="regular">Regular Admission - $799</option>
+                        <option value="vip">VIP Pass - $1,299 (All Access)</option>
+                        <option value="student">Student - $299 (ID Required)</option>
+                    </select>
+                    <div class="error-message" id="ticket-error">Please select a ticket type</div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="newsletter" name="newsletter" checked>
+                        <span style="margin-left: 8px;">Subscribe to our newsletter for event updates</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn">
+                    <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Register Now
+                </button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 style="color: var(--text-light); margin-bottom: 1rem;">Registration Confirmed!</h2>
+                <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 0.5rem;">Thank you for registering for Global Tech Summit 2024.</p>
+                <p style="color: rgba(255, 255, 255, 0.8);">A confirmation email with your ticket details has been sent to your email address.</p>
+                <p style="color: var(--accent); margin-top: 1.5rem; font-weight: 500;">We look forward to seeing you in November!</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 Global Tech Summit. All rights reserved.</p>
+            <p>For inquiries, contact <a href="mailto:info@globaltechsummit.com">info@globaltechsummit.com</a> or call +1 (555) 123-4567</p>
+        </footer>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Form validation
+            function validateForm() {
+                let isValid = true;
+                
+                // Validate name
+                if ($('#name').val().trim() === '') {
+                    $('#name-error').show();
+                    isValid = false;
+                } else {
+                    $('#name-error').hide();
+                }
+                
+                // Validate email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test($('#email').val())) {
+                    $('#email-error').show();
+                    isValid = false;
+                } else {
+                    $('#email-error').hide();
+                }
+                
+                // Validate ticket type
+                if ($('#ticket').val() === '') {
+                    $('#ticket-error').show();
+                    isValid = false;
+                } else {
+                    $('#ticket-error').hide();
+                }
+                
+                return isValid;
+            }
+            
+            // Form submission
+            $('#registrationForm').submit(function(e) {
+                e.preventDefault();
+                
+                if (validateForm()) {
+                    const formData = {
+                        name: $('#name').val().trim(),
+                        email: $('#email').val(),
+                        phone: $('#phone').val(),
+                        company: $('#company').val(),
+                        ticketType: $('#ticket').val(),
+                        subscribeNewsletter: $('#newsletter').is(':checked')
+                    };
+                    
+                    // Show loading state
+                    const btn = $('.btn');
+                    btn.html('<i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i> Processing...').prop('disabled', true);
+                    
+                    // Replace with your actual API Gateway endpoint
+                    const apiUrl = 'YOUR_API_GATEWAY_URL';
+                    
+                    // Simulate API call (replace with actual AJAX call)
+                    setTimeout(function() {
+                        // On success
+                        $('#registrationForm').hide();
+                        $('#successMessage').fadeIn();
+                        
+                        // Reset button (in case you want to add another registration)
+                        // btn.html('<i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Register Now').prop('disabled', false);
+                    }, 1500);
+                    
+                     Actual AJAX call (uncomment and replace with your endpoint)
+                    $.ajax({
+                        type: 'POST',
+                        url: apiUrl,
+                        data: JSON.stringify(formData),
+                        contentType: 'application/json',
+                        success: function(response) {
+                            $('#registrationForm').hide();
+                            $('#successMessage').fadeIn();
+                        },
+                        error: function(error) {
+                            alert('An error occurred. Please try again later.');
+                            btn.html('<i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Register Now').prop('disabled', false);
+                            console.error('Error:', error);
+                        }
+                    });
+                    */
+                }
+            });
+            
+            // Real-time validation
+            $('#name, #email, #ticket').on('input change', function() {
+                validateForm();
+            });
+        });
+    </script>
+</body>
+</html>
